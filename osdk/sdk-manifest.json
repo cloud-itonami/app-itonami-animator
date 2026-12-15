@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-animator-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAnimator",
+  "ontologySha256": "c7c343c0905cf75ae4677435e0b1eb46cb8055508734ed7107050c763a040076",
+  "ontologyMetadataSha256": "1bab335034d5be56feb11099f9f53ce4d0f3cbc83edbf24644acbca8b821a59f",
+  "sdkTreeSha256": "ad6695d5e7e234b326e5eb9dc0e453fc559bcaf5a185fd1239eeb5adcb16c1c5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b7fafed4288cfc7d4ef642d3eb98c409dbad7523d4ff5aec4341c27d65345c19"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b36d6b4cb8168ca3ed4e6a3af81b7cad7a327a8d7ab8ba60ad8acc72446b8bf9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a7dba3349469e605f497d5201c9391c310bd5b39b314057b74ed12489d46979f"
+    },
+    {
+      "path": "sdk/ontology/actions/addKeyframeToTimeline.ts",
+      "sha256": "d445ffafe2716d23dd4afeec34f066aba405b2a465f72f8b7712fe05e75591d7"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveDocumentBundle.ts",
+      "sha256": "c3340a0f7ce3830ac460c43af9bbafde323428290a6f3d383aaf7185179e9355"
+    },
+    {
+      "path": "sdk/ontology/actions/createAnimationProject.ts",
+      "sha256": "ba3eb390cad929879078950556eac5585d04189713608b929f254d51bb5a7e54"
+    },
+    {
+      "path": "sdk/ontology/actions/publishDocumentBundle.ts",
+      "sha256": "c4b5c949dc75afefd202c8843461074be1295f1c22aca885f88b91cc1a247206"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerDocumentBundleBuild.ts",
+      "sha256": "82773e0f0f5a45764ddbb012355c5f0513b270e7ceae77058b14390f1b3f4a60"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "dcb553a6fa9c0bc0306b47556ad4def78f8912c43204576b2bb17ae236c0cc7a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7c171eac9953c9f7b32ff7ce3e424809b48bb45d6071073504e12178ded639bb"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimationProject.ts",
+      "sha256": "726f340f188ed40b285d6a5870f16cb9e0f24f71ee2281bd082b97bf4b9a35ad"
+    },
+    {
+      "path": "sdk/ontology/objects/ArchiveRecord.ts",
+      "sha256": "a734fa7e9c147da9273db09c8b0f8b835cd28c9eee75d66dd46ad758c7070833"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildPipeline.ts",
+      "sha256": "8c2eb5cfea59c2c48265ef36e62fcb956d16dda116909b2cbce5822d41909e13"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentBundle.ts",
+      "sha256": "6b418a3dd81f961e60f8ab47288535174af7b56d7e6e466a84063e016da2875d"
+    },
+    {
+      "path": "sdk/ontology/objects/KeyframeDefinition.ts",
+      "sha256": "86b344e604eed5de6db7b8d16228206cd3399699def2de7f4518bc0d03eafe33"
+    },
+    {
+      "path": "sdk/ontology/objects/TimelineSequence.ts",
+      "sha256": "19631e86f203d0466fa21bde7a07a89182e2f1e35b57607295a7038937feefdf"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
