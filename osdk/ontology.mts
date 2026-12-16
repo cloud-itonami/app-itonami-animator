@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-animator under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objAnimationProject = defineObject({
   apiName: "AnimationProject",
   displayName: "Animation Project",
   pluralDisplayName: "Animation Projects",
-  description: "A top-level authoring project that organizes timelines, keyframes, and animation sequences.",
+  description: "Top-level authoring container that owns keyframe definitions and timeline sequences for a single animation work.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,33 +138,13 @@ export const objAnimationProject = defineObject({
     isicRev5Code: str(),
     domainSlug: str(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTimelineSequence = defineObject({
-  apiName: "TimelineSequence",
-  displayName: "Timeline Sequence",
-  pluralDisplayName: "Timeline Sequences",
-  description: "An ordered sequence of keyframes and animation tracks within a project timeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sequenceLabel: str(),
-    durationMs: int(),
-    frameRate: dbl(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,20 +154,49 @@ export const objKeyframeDefinition = defineObject({
   apiName: "KeyframeDefinition",
   displayName: "Keyframe Definition",
   pluralDisplayName: "Keyframe Definitions",
-  description: "A single keyframe entry within a timeline sequence defining interpolation and easing.",
+  description: "Individual keyframe entry within a timeline sequence, defining interpolation targets and timing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     frameIndex: int(),
+    durationMs: dbl(),
     easingFunction: str(),
-    interpolationType: str(),
     isLocked: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTimelineSequence = defineObject({
+  apiName: "TimelineSequence",
+  displayName: "Timeline Sequence",
+  pluralDisplayName: "Timeline Sequences",
+  description: "Ordered sequence of keyframes that defines the playback timeline for an animation project.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    totalDurationMs: dbl(),
+    frameCount: int(),
+    playbackRate: dbl(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,7 +206,7 @@ export const objDocumentBundle = defineObject({
   apiName: "DocumentBundle",
   displayName: "Document Bundle",
   pluralDisplayName: "Document Bundles",
-  description: "A self-contained HTML document bundle produced by the kotoba-lang build pipeline.",
+  description: "Self-contained document artifact produced by the kotoba-lang document generator, identified by a content CID.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -165,10 +218,13 @@ export const objDocumentBundle = defineObject({
     sizeBytes: int(),
     webStatus: int(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,21 +234,24 @@ export const objBuildPipeline = defineObject({
   apiName: "BuildPipeline",
   displayName: "Build Pipeline",
   pluralDisplayName: "Build Pipelines",
-  description: "A kotoba-lang build pipeline configuration that generates and verifies self-contained documents.",
+  description: "Deterministic build pipeline configuration that produces document bundles from source inputs.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    generatorRef: str(),
-    verifierRef: str(),
-    bundleBuildCmd: str(),
-    targetPlatform: str(),
+    generatorCommand: str(),
+    verifierCommand: str(),
+    bundleBuildCommand: str(),
     isDeterministic: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastRunAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,27 +261,53 @@ export const objArchiveRecord = defineObject({
   apiName: "ArchiveRecord",
   displayName: "Archive Record",
   pluralDisplayName: "Archive Records",
-  description: "An archival record tracking the publication status and IPFS origin of a document bundle.",
+  description: "Immutable archive entry for a document bundle, tracking publication status and IPFS origin.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    originRef: str(),
+    originOrigin: str(),
     archiveStatus: str(),
-    blockedOn: str(),
+    archiveBlockedOn: str(),
     archivedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProjectContainsTimeline = defineLink({
-  apiName: "projectContainsTimeline",
+export const linkProjectContainsKeyframe = defineLink({
+  apiName: "projectContainsKeyframe",
+  one: {
+    object: objAnimationProject,
+    metadata: {
+      apiName: "keyframeDefinitions",
+      displayName: "keyframeDefinitions",
+      pluralDisplayName: "keyframeDefinitions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKeyframeDefinition,
+    metadata: {
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProjectOwnsTimeline = defineLink({
+  apiName: "projectOwnsTimeline",
   one: {
     object: objAnimationProject,
     metadata: {
@@ -244,8 +329,8 @@ export const linkProjectContainsTimeline = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTimelineHoldsKeyframe = defineLink({
-  apiName: "timelineHoldsKeyframe",
+export const linkTimelineContainsKeyframe = defineLink({
+  apiName: "timelineContainsKeyframe",
   one: {
     object: objTimelineSequence,
     metadata: {
@@ -267,46 +352,23 @@ export const linkTimelineHoldsKeyframe = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectProducesBundle = defineLink({
-  apiName: "projectProducesBundle",
-  one: {
-    object: objAnimationProject,
-    metadata: {
-      apiName: "documentBundles",
-      displayName: "documentBundles",
-      pluralDisplayName: "documentBundles",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objDocumentBundle,
-    metadata: {
-      apiName: "sourceProject",
-      displayName: "sourceProject",
-      pluralDisplayName: "sourceProject",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPipelineGeneratesBundle = defineLink({
-  apiName: "pipelineGeneratesBundle",
+export const linkPipelineProducesBundle = defineLink({
+  apiName: "pipelineProducesBundle",
   one: {
     object: objBuildPipeline,
     metadata: {
-      apiName: "generatedBundles",
-      displayName: "generatedBundles",
-      pluralDisplayName: "generatedBundles",
+      apiName: "producedBundles",
+      displayName: "producedBundles",
+      pluralDisplayName: "producedBundles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDocumentBundle,
     metadata: {
-      apiName: "sourcePipeline",
-      displayName: "sourcePipeline",
-      pluralDisplayName: "sourcePipeline",
+      apiName: "producingPipeline",
+      displayName: "producingPipeline",
+      pluralDisplayName: "producingPipeline",
       visibility: "NORMAL",
     },
   },
@@ -327,20 +389,66 @@ export const linkBundleHasArchiveRecord = defineLink({
   toMany: {
     object: objArchiveRecord,
     metadata: {
-      apiName: "sourceBundle",
-      displayName: "sourceBundle",
-      pluralDisplayName: "sourceBundle",
+      apiName: "parentBundle",
+      displayName: "parentBundle",
+      pluralDisplayName: "parentBundle",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamiAnimatorOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiAnimatorOntologyGovernedRecords",
+      displayName: "kamiAnimatorOntologyGovernedRecords",
+      pluralDisplayName: "kamiAnimatorOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnimationProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamiAnimatorOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiAnimatorOntologyDomainItems",
+      displayName: "kamiAnimatorOntologyDomainItems",
+      pluralDisplayName: "kamiAnimatorOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnimationProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateAnimationProject = defineCreateObjectAction({
   objectType: objAnimationProject,
   apiName: "create-animation-project",
   displayName: "Create Animation Project",
-  description: "Creates a new animation project with ISIC Rev.5 classification and domain slug.",
+  description: "Creates a new animation project with a given name and ISIC classification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -359,13 +467,13 @@ export const actionAddKeyframeToTimeline = defineCreateObjectAction({
   objectType: objKeyframeDefinition,
   apiName: "add-keyframe-to-timeline",
   displayName: "Add Keyframe to Timeline",
-  description: "Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings.",
+  description: "Appends a new keyframe definition to an existing timeline sequence.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     frameIndex: reqInt(),
+    durationMs: reqDbl(),
     easingFunction: reqStr(),
-    interpolationType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,16 +483,16 @@ export const actionAddKeyframeToTimeline = defineCreateObjectAction({
 });
 
 export const actionTriggerDocumentBundleBuild = defineCreateObjectAction({
-  objectType: objDocumentBundle,
+  objectType: objBuildPipeline,
   apiName: "trigger-document-bundle-build",
   displayName: "Trigger Document Bundle Build",
-  description: "Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle.",
+  description: "Initiates a deterministic build of a document bundle from source inputs.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    bundleCid: reqStr(),
-    embedUrl: reqStr(),
-    entryUrl: reqStr(),
+    generatorCommand: reqStr(),
+    verifierCommand: reqStr(),
+    bundleBuildCommand: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,7 +505,7 @@ export const actionPublishDocumentBundle = defineCreateObjectAction({
   objectType: objDocumentBundle,
   apiName: "publish-document-bundle",
   displayName: "Publish Document Bundle",
-  description: "Publishes a built document bundle to IPFS and records the entry URL and web status.",
+  description: "Marks a document bundle as published and records its entry URL and web status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -416,13 +524,13 @@ export const actionArchiveDocumentBundle = defineCreateObjectAction({
   objectType: objArchiveRecord,
   apiName: "archive-document-bundle",
   displayName: "Archive Document Bundle",
-  description: "Creates an archive record for a document bundle, tracking origin and publication status.",
+  description: "Creates an immutable archive record for a document bundle with origin tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    originRef: reqStr(),
+    originOrigin: reqStr(),
     archiveStatus: reqStr(),
-    blockedOn: reqStr(),
+    archiveBlockedOn: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

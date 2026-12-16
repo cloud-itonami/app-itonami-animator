@@ -17,30 +17,39 @@ import type {
 
 export namespace BuildPipeline {
   export type PropertyKeys =
-    | 'bundleBuildCmd'
+    | 'bundleBuildCommand'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatorRef'
+    | 'generatorCommand'
     | 'governanceStatus'
     | 'isDeterministic'
-    | 'targetPlatform'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifierRef';
+    | 'verifierCommand';
 
   export interface Links {
-    readonly generatedBundles: DocumentBundle.ObjectSet;
+    readonly producedBundles: DocumentBundle.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BundleBuildCmd'
+     *   display name: 'BundleBuildCommand'
      */
-    readonly bundleBuildCmd: $PropType['string'] | undefined;
+    readonly bundleBuildCommand: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +77,9 @@ export namespace BuildPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratorRef'
+     *   display name: 'GeneratorCommand'
      */
-    readonly generatorRef: $PropType['string'] | undefined;
+    readonly generatorCommand: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +95,21 @@ export namespace BuildPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'TargetPlatform'
+     *   display name: 'LastRunAt'
      */
-    readonly targetPlatform: $PropType['string'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +125,9 @@ export namespace BuildPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'VerifierRef'
+     *   display name: 'VerifierCommand'
      */
-    readonly verifierRef: $PropType['string'] | undefined;
+    readonly verifierCommand: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
     strictProps: BuildPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BuildPipeline';
-    description: 'A kotoba-lang build pipeline configuration that generates and verifies self-contained documents.';
+    description: 'Deterministic build pipeline configuration that produces document bundles from source inputs.';
     displayName: 'Build Pipeline';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedBundles: $ObjectMetadata.Link<DocumentBundle, true>;
+      producedBundles: $ObjectMetadata.Link<DocumentBundle, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BundleBuildCmd'
+       *   display name: 'BundleBuildCommand'
        */
-      bundleBuildCmd: $PropertyDef<'string', 'nullable', 'single'>;
+      bundleBuildCommand: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +218,9 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratorRef'
+       *   display name: 'GeneratorCommand'
        */
-      generatorRef: $PropertyDef<'string', 'nullable', 'single'>;
+      generatorCommand: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,21 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetPlatform'
+       *   display name: 'LastRunAt'
        */
-      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +266,9 @@ export interface BuildPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifierRef'
+       *   display name: 'VerifierCommand'
        */
-      verifierRef: $PropertyDef<'string', 'nullable', 'single'>;
+      verifierCommand: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BuildPipeline';
     status: 'ACTIVE';

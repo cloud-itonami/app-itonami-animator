@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { AnimationProject } from './AnimationProject.js';
 import type { TimelineSequence } from './TimelineSequence.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,19 +18,23 @@ import type {
 
 export namespace KeyframeDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationMs'
     | 'easingFunction'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frameIndex'
     | 'governanceStatus'
-    | 'interpolationType'
     | 'isLocked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly parentProject: $SingleLinkAccessor<AnimationProject>;
     readonly parentTimeline: $SingleLinkAccessor<TimelineSequence>;
   }
 
@@ -37,9 +42,21 @@ export namespace KeyframeDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationMs'
+     */
+    readonly durationMs: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +96,21 @@ export namespace KeyframeDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'InterpolationType'
-     */
-    readonly interpolationType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsLocked'
      */
     readonly isLocked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface KeyframeDefinition extends $ObjectTypeDefinition {
     strictProps: KeyframeDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KeyframeDefinition';
-    description: 'A single keyframe entry within a timeline sequence defining interpolation and easing.';
+    description: 'Individual keyframe entry within a timeline sequence, defining interpolation targets and timing.';
     displayName: 'Keyframe Definition';
     icon: {
       type: 'blueprint';
@@ -139,12 +162,13 @@ export interface KeyframeDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      parentProject: $ObjectMetadata.Link<AnimationProject, false>;
       parentTimeline: $ObjectMetadata.Link<TimelineSequence, false>;
     };
     pluralDisplayName: '';
@@ -154,9 +178,21 @@ export interface KeyframeDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationMs'
+       */
+      durationMs: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +232,21 @@ export interface KeyframeDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InterpolationType'
-       */
-      interpolationType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsLocked'
        */
       isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

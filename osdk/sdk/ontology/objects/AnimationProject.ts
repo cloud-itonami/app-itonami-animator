@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KeyframeDefinition } from './KeyframeDefinition.js';
 import type { TimelineSequence } from './TimelineSequence.js';
-import type { DocumentBundle } from './DocumentBundle.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +20,7 @@ import type {
 
 export namespace AnimationProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domainSlug'
     | 'egressPermitted'
@@ -26,16 +29,26 @@ export namespace AnimationProject {
     | 'governanceStatus'
     | 'isActive'
     | 'isicRev5Code'
+    | 'ontologyVerificationState'
     | 'projectName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly documentBundles: DocumentBundle.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly keyframeDefinitions: KeyframeDefinition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly timelineSequences: TimelineSequence.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +100,21 @@ export namespace AnimationProject {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +157,7 @@ export interface AnimationProject extends $ObjectTypeDefinition {
     strictProps: AnimationProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnimationProject';
-    description: 'A top-level authoring project that organizes timelines, keyframes, and animation sequences.';
+    description: 'Top-level authoring container that owns keyframe definitions and timeline sequences for a single animation work.';
     displayName: 'Animation Project';
     icon: {
       type: 'blueprint';
@@ -141,19 +166,27 @@ export interface AnimationProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentBundles: $ObjectMetadata.Link<DocumentBundle, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      keyframeDefinitions: $ObjectMetadata.Link<KeyframeDefinition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       timelineSequences: $ObjectMetadata.Link<TimelineSequence, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +238,21 @@ export interface AnimationProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,15 +18,18 @@ import type {
 
 export namespace TimelineSequence {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMs'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameRate'
+    | 'frameCount'
     | 'governanceStatus'
-    | 'lastModified'
-    | 'sequenceLabel'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'playbackRate'
+    | 'repositoryAnchorId'
+    | 'totalDurationMs'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,15 +42,15 @@ export namespace TimelineSequence {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurationMs'
+     *   display name: 'CreatedAt'
      */
-    readonly durationMs: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +72,9 @@ export namespace TimelineSequence {
     /**
      *   property status: active
      *
-     *   display name: 'FrameRate'
+     *   display name: 'FrameCount'
      */
-    readonly frameRate: $PropType['double'] | undefined;
+    readonly frameCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +84,33 @@ export namespace TimelineSequence {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'LastModifiedAt'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sequenceLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlaybackRate'
+     */
+    readonly playbackRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalDurationMs'
+     */
+    readonly totalDurationMs: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface TimelineSequence extends $ObjectTypeDefinition {
     strictProps: TimelineSequence.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TimelineSequence';
-    description: 'An ordered sequence of keyframes and animation tracks within a project timeline.';
+    description: 'Ordered sequence of keyframes that defines the playback timeline for an animation project.';
     displayName: 'Timeline Sequence';
     icon: {
       type: 'blueprint';
@@ -141,10 +162,10 @@ export interface TimelineSequence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       keyframeDefinitions: $ObjectMetadata.Link<KeyframeDefinition, true>;
@@ -157,15 +178,15 @@ export interface TimelineSequence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DurationMs'
+       *   display name: 'CreatedAt'
        */
-      durationMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +208,9 @@ export interface TimelineSequence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameRate'
+       *   display name: 'FrameCount'
        */
-      frameRate: $PropertyDef<'double', 'nullable', 'single'>;
+      frameCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +220,33 @@ export interface TimelineSequence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'LastModifiedAt'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      sequenceLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlaybackRate'
+       */
+      playbackRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalDurationMs'
+       */
+      totalDurationMs: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

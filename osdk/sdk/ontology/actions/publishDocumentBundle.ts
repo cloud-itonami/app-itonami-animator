@@ -17,6 +17,12 @@ export namespace publishDocumentBundle {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,11 +65,23 @@ export namespace publishDocumentBundle {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sizeBytes: {
       displayName: 'SizeBytes';
@@ -92,10 +110,12 @@ export namespace publishDocumentBundle {
   };
 
   /**
-   * Publishes a built document bundle to IPFS and records the entry URL and web status.
+   * Marks a document bundle as published and records its entry URL and web status.
    */
   export interface Params {
     readonly bundleCid: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,7 +131,11 @@ export namespace publishDocumentBundle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -125,7 +149,7 @@ export namespace publishDocumentBundle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a built document bundle to IPFS and records the entry URL and web status.
+     * Marks a document bundle as published and records its entry URL and web status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishDocumentBundle.Params,
@@ -140,13 +164,14 @@ export namespace publishDocumentBundle {
 }
 
 /**
- * Publishes a built document bundle to IPFS and records the entry URL and web status.
+ * Marks a document bundle as published and records its entry URL and web status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} bundleCid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} embedUrl
@@ -154,7 +179,9 @@ export namespace publishDocumentBundle {
  * @param {ActionParam.PrimitiveType<"string">} entryUrl
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [sizeBytes]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace publishDocumentBundle {
 export interface publishDocumentBundle extends ActionDefinition<publishDocumentBundle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishDocumentBundle';
-    description: 'Publishes a built document bundle to IPFS and records the entry URL and web status.';
+    description: 'Marks a document bundle as published and records its entry URL and web status.';
     displayName: 'Publish Document Bundle';
     modifiedEntities: {
       DocumentBundle: {
