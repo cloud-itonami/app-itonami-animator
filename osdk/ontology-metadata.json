@@ -2,7 +2,7 @@
   "actionTypes": {
     "add-keyframe-to-timeline": {
       "apiName": "add-keyframe-to-timeline",
-      "description": "Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings.",
+      "description": "Appends a new keyframe definition to an existing timeline sequence.",
       "displayName": "Add Keyframe to Timeline",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "durationMs": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationMs",
           "required": true,
           "typeClasses": []
         },
@@ -118,21 +136,30 @@
             }
           }
         },
-        "interpolationType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InterpolationType",
-          "required": true,
-          "typeClasses": []
-        },
         "isLocked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsLocked",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "archive-document-bundle": {
       "apiName": "archive-document-bundle",
-      "description": "Creates an archive record for a document bundle, tracking origin and publication status.",
+      "description": "Creates an immutable archive record for a document bundle with origin tracking.",
       "displayName": "Archive Document Bundle",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "archiveBlockedOn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArchiveBlockedOn",
+          "required": true,
+          "typeClasses": []
+        },
         "archiveStatus": {
           "dataType": {
             "type": "string"
@@ -187,13 +223,13 @@
           "required": false,
           "typeClasses": []
         },
-        "blockedOn": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlockedOn",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,13 +321,31 @@
             }
           }
         },
-        "originRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginRef",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originOrigin": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginOrigin",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "create-animation-project": {
       "apiName": "create-animation-project",
-      "description": "Creates a new animation project with ISIC Rev.5 classification and domain slug.",
+      "description": "Creates a new animation project with a given name and ISIC classification.",
       "displayName": "Create Animation Project",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,6 +506,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "projectName": {
           "dataType": {
             "type": "string"
@@ -450,6 +522,15 @@
           "description": "",
           "displayName": "ProjectName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +557,7 @@
     },
     "publish-document-bundle": {
       "apiName": "publish-document-bundle",
-      "description": "Publishes a built document bundle to IPFS and records the entry URL and web status.",
+      "description": "Marks a document bundle as published and records its entry URL and web status.",
       "displayName": "Publish Document Bundle",
       "operations": [
         {
@@ -492,6 +573,15 @@
           "description": "",
           "displayName": "BundleCid",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -601,12 +691,30 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -652,22 +760,31 @@
     },
     "trigger-document-bundle-build": {
       "apiName": "trigger-document-bundle-build",
-      "description": "Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle.",
+      "description": "Initiates a deterministic build of a document bundle from source inputs.",
       "displayName": "Trigger Document Bundle Build",
       "operations": [
         {
-          "objectTypeApiName": "DocumentBundle",
+          "objectTypeApiName": "BuildPipeline",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "bundleCid": {
+        "bundleBuildCommand": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BundleCid",
+          "displayName": "BundleBuildCommand",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -688,30 +805,12 @@
           "required": true,
           "typeClasses": []
         },
-        "embedUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmbedUrl",
-          "required": true,
-          "typeClasses": []
-        },
         "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryUrl",
           "required": true,
           "typeClasses": []
         },
@@ -741,6 +840,15 @@
               }
             }
           }
+        },
+        "generatorCommand": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GeneratorCommand",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -777,21 +885,39 @@
             }
           }
         },
-        "publishedAt": {
+        "isDeterministic": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDeterministic",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "LastRunAt",
           "required": false,
           "typeClasses": []
         },
-        "sizeBytes": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SizeBytes",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -813,13 +939,13 @@
           "required": true,
           "typeClasses": []
         },
-        "webStatus": {
+        "verifierCommand": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "WebStatus",
-          "required": false,
+          "displayName": "VerifierCommand",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -829,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-animator under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AnimationProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,19 +1066,37 @@
       },
       "linkTypes": [
         {
+          "apiName": "keyframeDefinitions",
+          "cardinality": "MANY",
+          "displayName": "keyframeDefinitions",
+          "linkTypeRid": "ri.AnimationProject.project-contains-keyframe.KeyframeDefinition",
+          "objectTypeApiName": "KeyframeDefinition",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "timelineSequences",
           "cardinality": "MANY",
           "displayName": "timelineSequences",
-          "linkTypeRid": "ri.AnimationProject.project-contains-timeline.TimelineSequence",
+          "linkTypeRid": "ri.AnimationProject.project-owns-timeline.TimelineSequence",
           "objectTypeApiName": "TimelineSequence",
           "status": "ACTIVE"
         },
         {
-          "apiName": "documentBundles",
-          "cardinality": "MANY",
-          "displayName": "documentBundles",
-          "linkTypeRid": "ri.AnimationProject.project-produces-bundle.DocumentBundle",
-          "objectTypeApiName": "DocumentBundle",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-animator-ontology-to-repository-anchor.AnimationProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-animator-ontology-to-canonical-parent.AnimationProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -968,7 +1104,7 @@
         "aliases": [],
         "apiName": "AnimationProject",
         "datasources": [],
-        "description": "A top-level authoring project that organizes timelines, keyframes, and animation sequences.",
+        "description": "Top-level authoring container that owns keyframe definitions and timeline sequences for a single animation work.",
         "displayName": "Animation Project",
         "icon": {
           "color": "#2D72D2",
@@ -978,6 +1114,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnimationProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1074,12 +1222,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnimationProject.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "projectName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProjectName",
             "rid": "ri.AnimationProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnimationProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1120,7 +1292,7 @@
     "ArchiveRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1129,9 +1301,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceBundle",
+          "apiName": "parentBundle",
           "cardinality": "ONE",
-          "displayName": "sourceBundle",
+          "displayName": "parentBundle",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DocumentBundle.bundle-has-archive-record.ArchiveRecord",
           "objectTypeApiName": "DocumentBundle",
@@ -1142,7 +1314,7 @@
         "aliases": [],
         "apiName": "ArchiveRecord",
         "datasources": [],
-        "description": "An archival record tracking the publication status and IPFS origin of a document bundle.",
+        "description": "Immutable archive entry for a document bundle, tracking publication status and IPFS origin.",
         "displayName": "Archive Record",
         "icon": {
           "color": "#2D72D2",
@@ -1152,6 +1324,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "archiveBlockedOn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArchiveBlockedOn",
+            "rid": "ri.ArchiveRecord.archiveBlockedOn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "archiveStatus": {
             "dataType": {
               "type": "string"
@@ -1176,12 +1360,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blockedOn": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockedOn",
-            "rid": "ri.ArchiveRecord.blockedOn",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ArchiveRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1248,12 +1432,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginRef",
-            "rid": "ri.ArchiveRecord.originRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ArchiveRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originOrigin": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginOrigin",
+            "rid": "ri.ArchiveRecord.originOrigin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ArchiveRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1294,7 +1502,7 @@
     "BuildPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1303,10 +1511,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "generatedBundles",
+          "apiName": "producedBundles",
           "cardinality": "MANY",
-          "displayName": "generatedBundles",
-          "linkTypeRid": "ri.BuildPipeline.pipeline-generates-bundle.DocumentBundle",
+          "displayName": "producedBundles",
+          "linkTypeRid": "ri.BuildPipeline.pipeline-produces-bundle.DocumentBundle",
           "objectTypeApiName": "DocumentBundle",
           "status": "ACTIVE"
         }
@@ -1315,7 +1523,7 @@
         "aliases": [],
         "apiName": "BuildPipeline",
         "datasources": [],
-        "description": "A kotoba-lang build pipeline configuration that generates and verifies self-contained documents.",
+        "description": "Deterministic build pipeline configuration that produces document bundles from source inputs.",
         "displayName": "Build Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1325,12 +1533,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bundleBuildCmd": {
+          "bundleBuildCommand": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BundleBuildCmd",
-            "rid": "ri.BuildPipeline.bundleBuildCmd",
+            "displayName": "BundleBuildCommand",
+            "rid": "ri.BuildPipeline.bundleBuildCommand",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuildPipeline.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1385,12 +1605,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatorRef": {
+          "generatorCommand": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GeneratorRef",
-            "rid": "ri.BuildPipeline.generatorRef",
+            "displayName": "GeneratorCommand",
+            "rid": "ri.BuildPipeline.generatorCommand",
             "status": {
               "type": "active"
             },
@@ -1421,12 +1641,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetPlatform": {
+          "lastRunAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRunAt",
+            "rid": "ri.BuildPipeline.lastRunAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPlatform",
-            "rid": "ri.BuildPipeline.targetPlatform",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuildPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuildPipeline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1457,12 +1701,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifierRef": {
+          "verifierCommand": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerifierRef",
-            "rid": "ri.BuildPipeline.verifierRef",
+            "displayName": "VerifierCommand",
+            "rid": "ri.BuildPipeline.verifierCommand",
             "status": {
               "type": "active"
             },
@@ -1479,7 +1723,7 @@
     "DocumentBundle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1488,20 +1732,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceProject",
+          "apiName": "producingPipeline",
           "cardinality": "ONE",
-          "displayName": "sourceProject",
+          "displayName": "producingPipeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AnimationProject.project-produces-bundle.DocumentBundle",
-          "objectTypeApiName": "AnimationProject",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourcePipeline",
-          "cardinality": "ONE",
-          "displayName": "sourcePipeline",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BuildPipeline.pipeline-generates-bundle.DocumentBundle",
+          "linkTypeRid": "ri.BuildPipeline.pipeline-produces-bundle.DocumentBundle",
           "objectTypeApiName": "BuildPipeline",
           "status": "ACTIVE"
         },
@@ -1518,7 +1753,7 @@
         "aliases": [],
         "apiName": "DocumentBundle",
         "datasources": [],
-        "description": "A self-contained HTML document bundle produced by the kotoba-lang build pipeline.",
+        "description": "Self-contained document artifact produced by the kotoba-lang document generator, identified by a content CID.",
         "displayName": "Document Bundle",
         "icon": {
           "color": "#2D72D2",
@@ -1534,6 +1769,18 @@
             },
             "displayName": "BundleCid",
             "rid": "ri.DocumentBundle.bundleCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DocumentBundle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1624,12 +1871,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DocumentBundle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "PublishedAt",
             "rid": "ri.DocumentBundle.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DocumentBundle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1694,7 +1965,7 @@
     "KeyframeDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1703,11 +1974,20 @@
       },
       "linkTypes": [
         {
+          "apiName": "parentProject",
+          "cardinality": "ONE",
+          "displayName": "parentProject",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AnimationProject.project-contains-keyframe.KeyframeDefinition",
+          "objectTypeApiName": "AnimationProject",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "parentTimeline",
           "cardinality": "ONE",
           "displayName": "parentTimeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TimelineSequence.timeline-holds-keyframe.KeyframeDefinition",
+          "linkTypeRid": "ri.TimelineSequence.timeline-contains-keyframe.KeyframeDefinition",
           "objectTypeApiName": "TimelineSequence",
           "status": "ACTIVE"
         }
@@ -1716,7 +1996,7 @@
         "aliases": [],
         "apiName": "KeyframeDefinition",
         "datasources": [],
-        "description": "A single keyframe entry within a timeline sequence defining interpolation and easing.",
+        "description": "Individual keyframe entry within a timeline sequence, defining interpolation targets and timing.",
         "displayName": "Keyframe Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1726,12 +2006,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KeyframeDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.KeyframeDefinition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationMs": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationMs",
+            "rid": "ri.KeyframeDefinition.durationMs",
             "status": {
               "type": "active"
             },
@@ -1810,24 +2114,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "interpolationType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InterpolationType",
-            "rid": "ri.KeyframeDefinition.interpolationType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isLocked": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsLocked",
             "rid": "ri.KeyframeDefinition.isLocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KeyframeDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KeyframeDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1868,7 +2184,7 @@
     "TimelineSequence": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1881,7 +2197,7 @@
           "cardinality": "ONE",
           "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AnimationProject.project-contains-timeline.TimelineSequence",
+          "linkTypeRid": "ri.AnimationProject.project-owns-timeline.TimelineSequence",
           "objectTypeApiName": "AnimationProject",
           "status": "ACTIVE"
         },
@@ -1889,7 +2205,7 @@
           "apiName": "keyframeDefinitions",
           "cardinality": "MANY",
           "displayName": "keyframeDefinitions",
-          "linkTypeRid": "ri.TimelineSequence.timeline-holds-keyframe.KeyframeDefinition",
+          "linkTypeRid": "ri.TimelineSequence.timeline-contains-keyframe.KeyframeDefinition",
           "objectTypeApiName": "KeyframeDefinition",
           "status": "ACTIVE"
         }
@@ -1898,7 +2214,7 @@
         "aliases": [],
         "apiName": "TimelineSequence",
         "datasources": [],
-        "description": "An ordered sequence of keyframes and animation tracks within a project timeline.",
+        "description": "Ordered sequence of keyframes that defines the playback timeline for an animation project.",
         "displayName": "Timeline Sequence",
         "icon": {
           "color": "#2D72D2",
@@ -1908,24 +2224,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.TimelineSequence.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TimelineSequence.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationMs": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DurationMs",
-            "rid": "ri.TimelineSequence.durationMs",
+            "displayName": "CreatedAt",
+            "rid": "ri.TimelineSequence.createdAt",
             "status": {
               "type": "active"
             },
@@ -1968,12 +2284,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameRate": {
+          "frameCount": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "FrameRate",
-            "rid": "ri.TimelineSequence.frameRate",
+            "displayName": "FrameCount",
+            "rid": "ri.TimelineSequence.frameCount",
             "status": {
               "type": "active"
             },
@@ -1992,24 +2308,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.TimelineSequence.lastModified",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.TimelineSequence.lastModifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sequenceLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SequenceLabel",
-            "rid": "ri.TimelineSequence.sequenceLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TimelineSequence.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playbackRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PlaybackRate",
+            "rid": "ri.TimelineSequence.playbackRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TimelineSequence.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalDurationMs": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalDurationMs",
+            "rid": "ri.TimelineSequence.totalDurationMs",
             "status": {
               "type": "active"
             },
@@ -2046,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiAnimatorOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiAnimatorOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-animator-ontology-to-repository-anchor.AnimationProject",
+          "objectTypeApiName": "AnimationProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiAnimatorOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiAnimatorOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-animator-ontology-to-canonical-parent.AnimationProject",
+          "objectTypeApiName": "AnimationProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAnimator",
-    "description": "Ontology for timeline and animation authoring artifacts, projects, and published document bundles within the kami-app-animator application.",
-    "displayName": "Kami Animator Authoring Ontology",
+    "description": "Governed ontology for timeline and animation authoring artifacts, document bundles, and build pipelines within the itonami animator application.",
+    "displayName": "Kami Animator Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-animator-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

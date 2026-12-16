@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kamianimatorauthoring.ontology
+(ontology cloud.itonami.kamianimatorontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-animator")
-  (:iri-base "https://itonami.cloud/ns/kami-animator-authoring#")
+  (:iri-base "https://itonami.cloud/ns/kami-animator-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kami-animator-authoring/AnimationProject
+  (class :kami-animator-ontology/AnimationProject
     (:extends [:kotoba/Resource])
-    (:implements [:kami-animator-authoring/DomainGovernedArtifact])
-    (:primary-key :kami-animator-authoring/entityId)
-    (:required [:kami-animator-authoring/entityId :kami-animator-authoring/projectName :kami-animator-authoring/isicRev5Code :kami-animator-authoring/domainSlug :kami-animator-authoring/isActive])
-    (:invariant "A TimelineGovernedSequence must contain at least one KeyframeDefinition and its durationMs must be a positive integer.")
-    (:meaning "governor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-animator-ontology/entityId)
+    (:required [:kami-animator-ontology/entityId :kami-animator-ontology/projectName :kami-animator-ontology/isicRev5Code :kami-animator-ontology/domainSlug :kami-animator-ontology/isActive])
+    (:invariant "An AnimationProject must carry a valid ISIC Rev.5 classification code and cannot be deleted while active keyframes exist.")
+    (:meaning "governance"))
 
-  (class :kami-animator-authoring/TimelineSequence
+  (class :kami-animator-ontology/KeyframeDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:kami-animator-authoring/DomainGovernedArtifact])
-    (:primary-key :kami-animator-authoring/entityId)
-    (:required [:kami-animator-authoring/entityId :kami-animator-authoring/sequenceLabel :kami-animator-authoring/durationMs :kami-animator-authoring/frameRate :kami-animator-authoring/lastModified])
-    (:invariant "A BundleIntegrityGuard requires that every DocumentBundle has a non-empty bundleCid and a valid embedUrl before publication.")
-    (:meaning "validator"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-animator-ontology/entityId)
+    (:required [:kami-animator-ontology/entityId :kami-animator-ontology/frameIndex :kami-animator-ontology/durationMs :kami-animator-ontology/easingFunction :kami-animator-ontology/isLocked])
+    (:invariant "KeyframeDefinitions within a TimelineSequence must form a strictly monotonically increasing frameIndex with no gaps.")
+    (:meaning "structural"))
 
-  (class :kami-animator-authoring/KeyframeDefinition
+  (class :kami-animator-ontology/TimelineSequence
     (:extends [:kotoba/Resource])
-    (:implements [:kami-animator-authoring/DomainGovernedArtifact])
-    (:primary-key :kami-animator-authoring/entityId)
-    (:required [:kami-animator-authoring/entityId :kami-animator-authoring/frameIndex :kami-animator-authoring/easingFunction :kami-animator-authoring/interpolationType :kami-animator-authoring/isLocked])
-    (:invariant "A ProjectClassificationAnchor enforces that every AnimationProject carries a valid ISIC Rev.5 code from the approved registry.")
-    (:meaning "classifier"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-animator-ontology/entityId)
+    (:required [:kami-animator-ontology/entityId :kami-animator-ontology/totalDurationMs :kami-animator-ontology/frameCount :kami-animator-ontology/playbackRate :kami-animator-ontology/lastModifiedAt])
+    (:invariant "A DocumentBundle produced by a deterministic BuildPipeline must have a stable bundleCid that matches its content hash.")
+    (:meaning "governance"))
 
-  (class :kami-animator-authoring/DocumentBundle
+  (class :kami-animator-ontology/DocumentBundle
     (:extends [:kotoba/Resource])
-    (:implements [:kami-animator-authoring/DomainGovernedArtifact])
-    (:primary-key :kami-animator-authoring/entityId)
-    (:required [:kami-animator-authoring/entityId :kami-animator-authoring/bundleCid :kami-animator-authoring/embedUrl :kami-animator-authoring/entryUrl :kami-animator-authoring/sizeBytes :kami-animator-authoring/webStatus :kami-animator-authoring/publishedAt])
-    (:invariant "A DeterministicBuildEnforcer requires that any BuildPipeline with isDeterministic=true must produce identical output for identical inputs.")
-    (:meaning "enforcer"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-animator-ontology/entityId)
+    (:required [:kami-animator-ontology/entityId :kami-animator-ontology/bundleCid :kami-animator-ontology/embedUrl :kami-animator-ontology/entryUrl :kami-animator-ontology/sizeBytes :kami-animator-ontology/webStatus :kami-animator-ontology/publishedAt])
+    (:invariant "An ArchiveRecord, once created, must never be modified; only new archive records may be appended.")
+    (:meaning "governance"))
 
-  (class :kami-animator-authoring/BuildPipeline
+  (class :kami-animator-ontology/BuildPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:kami-animator-authoring/DomainGovernedArtifact])
-    (:primary-key :kami-animator-authoring/entityId)
-    (:required [:kami-animator-authoring/entityId :kami-animator-authoring/generatorRef :kami-animator-authoring/verifierRef :kami-animator-authoring/bundleBuildCmd :kami-animator-authoring/targetPlatform :kami-animator-authoring/isDeterministic])
-    (:invariant "An ArchiveStatusTracker must record the archiveStatus and, if blocked, provide a non-empty blockedOn description.")
-    (:meaning "tracker"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-animator-ontology/entityId)
+    (:required [:kami-animator-ontology/entityId :kami-animator-ontology/generatorCommand :kami-animator-ontology/verifierCommand :kami-animator-ontology/bundleBuildCommand :kami-animator-ontology/isDeterministic :kami-animator-ontology/lastRunAt])
+    (:invariant "A TimelineSequence's frameCount must equal the count of linked KeyframeDefinitions at the time of persistence.")
+    (:meaning "structural"))
 
-  (class :kami-animator-authoring/ArchiveRecord
+  (class :kami-animator-ontology/ArchiveRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kami-animator-authoring/DomainGovernedArtifact])
-    (:primary-key :kami-animator-authoring/entityId)
-    (:required [:kami-animator-authoring/entityId :kami-animator-authoring/originRef :kami-animator-authoring/archiveStatus :kami-animator-authoring/blockedOn :kami-animator-authoring/archivedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-animator-ontology/entityId)
+    (:required [:kami-animator-ontology/entityId :kami-animator-ontology/originOrigin :kami-animator-ontology/archiveStatus :kami-animator-ontology/archiveBlockedOn :kami-animator-ontology/archivedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An archival record tracking the publication status and IPFS origin of a document bundle."))
+    (:meaning "Immutable archive entry for a document bundle, tracking publication status and IPFS origin."))
 
-  (relation :kami-animator-authoring/projectContainsTimeline
-    (:from :kami-animator-authoring/AnimationProject)
-    (:to :kami-animator-authoring/TimelineSequence)
-    (:foreign-key :kami-animator-authoring/entityId))
+  (relation :kami-animator-ontology/projectContainsKeyframe
+    (:from :kami-animator-ontology/AnimationProject)
+    (:to :kami-animator-ontology/KeyframeDefinition)
+    (:foreign-key :kami-animator-ontology/entityId))
 
-  (relation :kami-animator-authoring/timelineHoldsKeyframe
-    (:from :kami-animator-authoring/TimelineSequence)
-    (:to :kami-animator-authoring/KeyframeDefinition)
-    (:foreign-key :kami-animator-authoring/entityId))
+  (relation :kami-animator-ontology/projectOwnsTimeline
+    (:from :kami-animator-ontology/AnimationProject)
+    (:to :kami-animator-ontology/TimelineSequence)
+    (:foreign-key :kami-animator-ontology/entityId))
 
-  (relation :kami-animator-authoring/projectProducesBundle
-    (:from :kami-animator-authoring/AnimationProject)
-    (:to :kami-animator-authoring/DocumentBundle)
-    (:foreign-key :kami-animator-authoring/entityId))
+  (relation :kami-animator-ontology/timelineContainsKeyframe
+    (:from :kami-animator-ontology/TimelineSequence)
+    (:to :kami-animator-ontology/KeyframeDefinition)
+    (:foreign-key :kami-animator-ontology/entityId))
 
-  (relation :kami-animator-authoring/pipelineGeneratesBundle
-    (:from :kami-animator-authoring/BuildPipeline)
-    (:to :kami-animator-authoring/DocumentBundle)
-    (:foreign-key :kami-animator-authoring/entityId))
+  (relation :kami-animator-ontology/pipelineProducesBundle
+    (:from :kami-animator-ontology/BuildPipeline)
+    (:to :kami-animator-ontology/DocumentBundle)
+    (:foreign-key :kami-animator-ontology/entityId))
 
-  (relation :kami-animator-authoring/bundleHasArchiveRecord
-    (:from :kami-animator-authoring/DocumentBundle)
-    (:to :kami-animator-authoring/ArchiveRecord)
-    (:foreign-key :kami-animator-authoring/entityId))
+  (relation :kami-animator-ontology/bundleHasArchiveRecord
+    (:from :kami-animator-ontology/DocumentBundle)
+    (:to :kami-animator-ontology/ArchiveRecord)
+    (:foreign-key :kami-animator-ontology/entityId))
 
-  (action :kami-animator-authoring/create-animation-project
-    (:target :kami-animator-authoring/AnimationProject)
+  (cross-relation :kami-animator-ontology/kamiAnimatorOntologyToRepositoryAnchor
+    (:from :kami-animator-ontology/AnimationProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-animator-ontology/repositoryAnchorId))
+
+  (cross-relation :kami-animator-ontology/kamiAnimatorOntologyToCanonicalParent
+    (:from :kami-animator-ontology/AnimationProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-animator-ontology/canonicalTargetId))
+
+  (action :kami-animator-ontology/create-animation-project
+    (:target :kami-animator-ontology/AnimationProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new animation project with ISIC Rev.5 classification and domain slug."))
+    (:meaning "Creates a new animation project with a given name and ISIC classification."))
 
-  (action :kami-animator-authoring/add-keyframe-to-timeline
-    (:target :kami-animator-authoring/KeyframeDefinition)
+  (action :kami-animator-ontology/add-keyframe-to-timeline
+    (:target :kami-animator-ontology/KeyframeDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings."))
+    (:meaning "Appends a new keyframe definition to an existing timeline sequence."))
 
-  (action :kami-animator-authoring/trigger-document-bundle-build
-    (:target :kami-animator-authoring/DocumentBundle)
+  (action :kami-animator-ontology/trigger-document-bundle-build
+    (:target :kami-animator-ontology/BuildPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle."))
+    (:meaning "Initiates a deterministic build of a document bundle from source inputs."))
 
-  (action :kami-animator-authoring/publish-document-bundle
-    (:target :kami-animator-authoring/DocumentBundle)
+  (action :kami-animator-ontology/publish-document-bundle
+    (:target :kami-animator-ontology/DocumentBundle)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a built document bundle to IPFS and records the entry URL and web status."))
+    (:meaning "Marks a document bundle as published and records its entry URL and web status."))
 
-  (action :kami-animator-authoring/archive-document-bundle
-    (:target :kami-animator-authoring/ArchiveRecord)
+  (action :kami-animator-ontology/archive-document-bundle
+    (:target :kami-animator-ontology/ArchiveRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates an archive record for a document bundle, tracking origin and publication status."))
+    (:meaning "Creates an immutable archive record for a document bundle with origin tracking."))
 
 )

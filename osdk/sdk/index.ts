@@ -15,7 +15,9 @@ export {
   ArchiveRecord,
   BuildPipeline,
   DocumentBundle,
+  RepositoryAnchor,
   KeyframeDefinition,
+  SekaiShushuDomain,
   TimelineSequence,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

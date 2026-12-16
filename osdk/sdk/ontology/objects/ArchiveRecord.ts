@@ -17,23 +17,32 @@ import type {
 
 export namespace ArchiveRecord {
   export type PropertyKeys =
+    | 'archiveBlockedOn'
     | 'archivedAt'
     | 'archiveStatus'
-    | 'blockedOn'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originRef'
+    | 'ontologyVerificationState'
+    | 'originOrigin'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceBundle: $SingleLinkAccessor<DocumentBundle>;
+    readonly parentBundle: $SingleLinkAccessor<DocumentBundle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArchiveBlockedOn'
+     */
+    readonly archiveBlockedOn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,9 @@ export namespace ArchiveRecord {
     /**
      *   property status: active
      *
-     *   display name: 'BlockedOn'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockedOn: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace ArchiveRecord {
     /**
      *   property status: active
      *
-     *   display name: 'OriginRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginOrigin'
+     */
+    readonly originOrigin: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ArchiveRecord extends $ObjectTypeDefinition {
     strictProps: ArchiveRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ArchiveRecord';
-    description: 'An archival record tracking the publication status and IPFS origin of a document bundle.';
+    description: 'Immutable archive entry for a document bundle, tracking publication status and IPFS origin.';
     displayName: 'Archive Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface ArchiveRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceBundle: $ObjectMetadata.Link<DocumentBundle, false>;
+      parentBundle: $ObjectMetadata.Link<DocumentBundle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArchiveBlockedOn'
+       */
+      archiveBlockedOn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +193,9 @@ export interface ArchiveRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlockedOn'
+       *   display name: 'CanonicalTargetId'
        */
-      blockedOn: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface ArchiveRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginRef'
+       *   display name: 'OntologyVerificationState'
        */
-      originRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginOrigin'
+       */
+      originOrigin: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

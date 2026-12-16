@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace triggerDocumentBundleBuild {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bundleCid: {
-      displayName: 'BundleCid';
+    bundleBuildCommand: {
+      displayName: 'BundleBuildCommand';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,20 +35,8 @@ export namespace triggerDocumentBundleBuild {
       nullable: false;
       type: 'boolean';
     };
-    embedUrl: {
-      displayName: 'EmbedUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     entityId: {
       displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    entryUrl: {
-      displayName: 'EntryUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,23 +47,41 @@ export namespace triggerDocumentBundleBuild {
       nullable: false;
       type: 'string';
     };
+    generatorCommand: {
+      displayName: 'GeneratorCommand';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    isDeterministic: {
+      displayName: 'IsDeterministic';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastRunAt: {
+      displayName: 'LastRunAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    sizeBytes: {
-      displayName: 'SizeBytes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,49 +95,53 @@ export namespace triggerDocumentBundleBuild {
       nullable: false;
       type: 'string';
     };
-    webStatus: {
-      displayName: 'WebStatus';
+    verifierCommand: {
+      displayName: 'VerifierCommand';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle.
+   * Initiates a deterministic build of a document bundle from source inputs.
    */
   export interface Params {
-    readonly bundleCid: ActionParam.PrimitiveType<'string'>;
+    readonly bundleBuildCommand: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly embedUrl: ActionParam.PrimitiveType<'string'>;
-
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly entryUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generatorCommand: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isDeterministic?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly webStatus?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly verifierCommand: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle.
+     * Initiates a deterministic build of a document bundle from source inputs.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: triggerDocumentBundleBuild.Params,
@@ -140,33 +156,35 @@ export namespace triggerDocumentBundleBuild {
 }
 
 /**
- * Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle.
+ * Initiates a deterministic build of a document bundle from source inputs.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bundleCid
+ * @param {ActionParam.PrimitiveType<"string">} bundleBuildCommand
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} embedUrl
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} entryUrl
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} generatorCommand
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [sizeBytes]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeterministic]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [webStatus]
+ * @param {ActionParam.PrimitiveType<"string">} verifierCommand
  */
 export interface triggerDocumentBundleBuild extends ActionDefinition<triggerDocumentBundleBuild.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'triggerDocumentBundleBuild';
-    description: 'Initiates a kotoba-lang build pipeline to generate a self-contained HTML document bundle.';
+    description: 'Initiates a deterministic build of a document bundle from source inputs.';
     displayName: 'Trigger Document Bundle Build';
     modifiedEntities: {
-      DocumentBundle: {
+      BuildPipeline: {
         created: true;
         modified: false;
       };

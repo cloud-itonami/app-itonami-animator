@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace addKeyframeToTimeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationMs: {
+      displayName: 'DurationMs';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     easingFunction: {
       displayName: 'EasingFunction';
@@ -53,17 +65,23 @@ export namespace addKeyframeToTimeline {
       nullable: false;
       type: 'string';
     };
-    interpolationType: {
-      displayName: 'InterpolationType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     isLocked: {
       displayName: 'IsLocked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,14 @@ export namespace addKeyframeToTimeline {
   };
 
   /**
-   * Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings.
+   * Appends a new keyframe definition to an existing timeline sequence.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationMs: ActionParam.PrimitiveType<'double'>;
 
     readonly easingFunction: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +119,11 @@ export namespace addKeyframeToTimeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly interpolationType: ActionParam.PrimitiveType<'string'>;
-
     readonly isLocked?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace addKeyframeToTimeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings.
+     * Appends a new keyframe definition to an existing timeline sequence.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: addKeyframeToTimeline.Params,
@@ -124,28 +148,31 @@ export namespace addKeyframeToTimeline {
 }
 
 /**
- * Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings.
+ * Appends a new keyframe definition to an existing timeline sequence.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} durationMs
  * @param {ActionParam.PrimitiveType<"string">} easingFunction
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} frameIndex
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} interpolationType
  * @param {ActionParam.PrimitiveType<"boolean">} [isLocked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface addKeyframeToTimeline extends ActionDefinition<addKeyframeToTimeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'addKeyframeToTimeline';
-    description: 'Appends a new keyframe definition to an existing timeline sequence with easing and interpolation settings.';
+    description: 'Appends a new keyframe definition to an existing timeline sequence.';
     displayName: 'Add Keyframe to Timeline';
     modifiedEntities: {
       KeyframeDefinition: {

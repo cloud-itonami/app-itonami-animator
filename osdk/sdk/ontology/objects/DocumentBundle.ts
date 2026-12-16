@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AnimationProject } from './AnimationProject.js';
 import type { BuildPipeline } from './BuildPipeline.js';
 import type { ArchiveRecord } from './ArchiveRecord.js';
 import type {
@@ -20,6 +19,7 @@ import type {
 export namespace DocumentBundle {
   export type PropertyKeys =
     | 'bundleCid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'embedUrl'
@@ -27,7 +27,9 @@ export namespace DocumentBundle {
     | 'entryUrl'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'sizeBytes'
     | 'updatedAt'
     | 'validationDigest'
@@ -35,8 +37,7 @@ export namespace DocumentBundle {
 
   export interface Links {
     readonly archiveRecords: ArchiveRecord.ObjectSet;
-    readonly sourcePipeline: $SingleLinkAccessor<BuildPipeline>;
-    readonly sourceProject: $SingleLinkAccessor<AnimationProject>;
+    readonly producingPipeline: $SingleLinkAccessor<BuildPipeline>;
   }
 
   export interface Props {
@@ -46,6 +47,12 @@ export namespace DocumentBundle {
      *   display name: 'BundleCid'
      */
     readonly bundleCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,9 +98,21 @@ export namespace DocumentBundle {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +167,7 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
     strictProps: DocumentBundle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DocumentBundle';
-    description: 'A self-contained HTML document bundle produced by the kotoba-lang build pipeline.';
+    description: 'Self-contained document artifact produced by the kotoba-lang document generator, identified by a content CID.';
     displayName: 'Document Bundle';
     icon: {
       type: 'blueprint';
@@ -157,15 +176,14 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       archiveRecords: $ObjectMetadata.Link<ArchiveRecord, true>;
-      sourcePipeline: $ObjectMetadata.Link<BuildPipeline, false>;
-      sourceProject: $ObjectMetadata.Link<AnimationProject, false>;
+      producingPipeline: $ObjectMetadata.Link<BuildPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,6 +195,12 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
        *   display name: 'BundleCid'
        */
       bundleCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +246,21 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

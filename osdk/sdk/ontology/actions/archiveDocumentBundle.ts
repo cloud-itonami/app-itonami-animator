@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace archiveDocumentBundle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    archiveBlockedOn: {
+      displayName: 'ArchiveBlockedOn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     archivedAt: {
       displayName: 'ArchivedAt';
       multiplicity: false;
@@ -23,10 +29,10 @@ export namespace archiveDocumentBundle {
       nullable: false;
       type: 'string';
     };
-    blockedOn: {
-      displayName: 'BlockedOn';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,10 +65,22 @@ export namespace archiveDocumentBundle {
       nullable: false;
       type: 'string';
     };
-    originRef: {
-      displayName: 'OriginRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originOrigin: {
+      displayName: 'OriginOrigin';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +98,16 @@ export namespace archiveDocumentBundle {
   };
 
   /**
-   * Creates an archive record for a document bundle, tracking origin and publication status.
+   * Creates an immutable archive record for a document bundle with origin tracking.
    */
   export interface Params {
+    readonly archiveBlockedOn: ActionParam.PrimitiveType<'string'>;
+
     readonly archivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly archiveStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly blockedOn: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +119,11 @@ export namespace archiveDocumentBundle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originRef: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly originOrigin: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace archiveDocumentBundle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates an archive record for a document bundle, tracking origin and publication status.
+     * Creates an immutable archive record for a document bundle with origin tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: archiveDocumentBundle.Params,
@@ -124,28 +148,31 @@ export namespace archiveDocumentBundle {
 }
 
 /**
- * Creates an archive record for a document bundle, tracking origin and publication status.
+ * Creates an immutable archive record for a document bundle with origin tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} archiveBlockedOn
  * @param {ActionParam.PrimitiveType<"timestamp">} [archivedAt]
  * @param {ActionParam.PrimitiveType<"string">} archiveStatus
- * @param {ActionParam.PrimitiveType<"string">} blockedOn
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} originRef
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originOrigin
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface archiveDocumentBundle extends ActionDefinition<archiveDocumentBundle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'archiveDocumentBundle';
-    description: 'Creates an archive record for a document bundle, tracking origin and publication status.';
+    description: 'Creates an immutable archive record for a document bundle with origin tracking.';
     displayName: 'Archive Document Bundle';
     modifiedEntities: {
       ArchiveRecord: {
